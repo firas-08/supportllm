@@ -7,24 +7,23 @@ L'évaluation se fait grâce à la partie évaluation de la dataset.
 Usage : poetry run python -m src.evaluate
 """
 
+import argparse
 import json
 import time
-import argparse
-import transformers
-import torch
-import peft
-
-from src.baseline import charger_eval, parser_sortie_json, PROMPT_SYSTEME
-from rouge_score import rouge_scorer
 from pathlib import Path
 
 import pandas as pd
+import peft
+import torch
+import transformers
+from rouge_score import rouge_scorer
 
+from src.baseline import PROMPT_SYSTEME, charger_eval, parser_sortie_json
 
 CHEMIN = Path(__file__).resolve().parent.parent / "data" / "processed" / "eval.jsonl"
 MODEL = "Qwen/Qwen2.5-3B-Instruct"
 
-def charger_model(adapter:Path=None, model=MODEL) -> tuple[peft.PeftModel, transformers.PreTrainedTokenizer]:
+def charger_model(adapter:None=None, model=MODEL) -> tuple[peft.PeftModel, transformers.PreTrainedTokenizer]:
     """ Charger le modèle en fonction de l'entrée : zero shot / fine tuned """
     bnb_config = transformers.BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)
     model_charge = transformers.AutoModelForCausalLM.from_pretrained(model, quantization_config=bnb_config, dtype=torch.float16)

@@ -10,13 +10,13 @@ Contenu : charger eval → charger modèle → générer une réponse par exempl
 Usage : poetry run python -m src.baseline
 """
 
-import pandas as pd
-import transformers
-
-from rouge_score import rouge_scorer
-from pathlib import Path
 import json
 import re
+from pathlib import Path
+
+import pandas as pd
+import transformers
+from rouge_score import rouge_scorer
 
 MODEL = "Qwen/Qwen2.5-3B-Instruct"
 PROMPT_SYSTEME = (
