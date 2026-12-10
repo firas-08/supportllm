@@ -10,16 +10,16 @@ ton plus proche de celui d'un service client.
 Utilisation : poetry run python -m src.train
 """
 
-import logging
-import transformers
-import torch
-import datasets
-import peft
-import bitsandbytes
-import trl
 import json
-import pandas as pd
+import logging
 from pathlib import Path
+
+import datasets
+import pandas as pd
+import peft
+import torch
+import transformers
+import trl
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
