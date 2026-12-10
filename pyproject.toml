@@ -14,7 +14,10 @@ dependencies = [
     "sentence-transformers (>=6.1.0,<7.0.0)",
     "peft (>=0.21.2,<0.22.0)",
     "trl (>=1.15.0,<2.0.0)",
-    "bitsandbytes (>=0.50.2,<0.51.0)"
+    "bitsandbytes (>=0.50.2,<0.51.0)",
+    "fastapi (>=0.167.0,<0.168.0)",
+    "uvicorn[standard] (>=0.56.0,<0.57.0)",
+    "pydantic-settings (>=2.16.4,<3.0.0)"
 ]
 
 
@@ -26,7 +29,8 @@ build-backend = "poetry.core.masonry.api"
 dev = [
     "ipykernel (>=7.4.0,<8.0.0)",
     "pytest (>=9.2.0,<10.0.0)",
-    "ruff (>=0.17.7,<0.18.0)"
+    "ruff (>=0.17.7,<0.18.0)",
+    "httpx (>=0.29.0,<0.30.0)"
 ]
 
 [tool.ruff]
