@@ -34,3 +34,7 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["F", "I", "RUF013"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
